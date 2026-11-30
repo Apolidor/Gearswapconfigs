@@ -77,8 +77,7 @@ function get_sets()
         left_ring="Rufescent Ring",
         -- left_ring="Epaminondas Ring",       aman    gil     nyzulevent
         right_ring="Karieyh Ring",
-        back="Letalis Mantle",
-        -- back="Sucellos's Cape",          jse
+        back={ name="Sucellos's Cape", augments={'STR+9','Weapon skill damage +10%',}},
     }        
     sets.precast['Savage Blade'] = set_combine(sets.precast.WS, {})
     sets.precast['Sanguine Blade'] = set_combine(sets.precast.WS, {})
