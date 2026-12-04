@@ -98,7 +98,7 @@ function get_sets()
         left_ear="Cessance Earring",
         right_ear="Brutal Earring",
         left_ring="Epona's Ring",
-        right_ring="Petrov Ring",
+        right_ring="Lehko's ring",
         back={ name="Andartia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','PhysicalDamage taken-10%'}},
     }
     sets.aftercast.Idle[1]={}
@@ -124,6 +124,9 @@ function precast(spell)
         equip(sets.precast[spell.english])
     elseif string.find(spell.english,'Utsusemi') then 
         equip(sets.precast.Utsusemi)
+    elseif spell.english == 'Spectral Jig' and buffactive.Sneak then
+		cast_delay(0.2)
+		send_command('cancel Sneak')
     -- Fast Cast for Magic    
     elseif spell.action_type == 'Magic' then
             equip(sets.precast.FC)
