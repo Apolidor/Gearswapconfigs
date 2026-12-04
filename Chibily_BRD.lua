@@ -29,7 +29,7 @@ function get_sets()
         left_ear="Loquac. Earring",
         right_ear="fili earring",
         right_ring="Kishar Ring",
-        back="Intarabus's Cape"
+        back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Fast Cast"+10','Phys. dmg. taken-10%',}},
     }
 
     --------------------------------------
@@ -37,7 +37,13 @@ function get_sets()
     --------------------------------------
     -- default set
     sets.precast.WS = {}        
-    --sets.precast.WS['ws'] = set_combine(sets.precast.WS, {})
+    sets.precast.WS['Savage Blade'] = set_combine(sets.precast.WS, {
+        Neck="Rep. Plat. Medal",
+        -- waist="Sailfi Belt +1",
+        left_ear="Moonshade Earring",
+        right_ear="Ishvara Earring",
+        back={ name="Intarabus's Cape", augments={'STR+20','Weapon skill damage +10%',}},
+    })
 
     --------------------------------------
     -- Midcast sets
@@ -111,7 +117,7 @@ function get_sets()
         right_ear="Brutal Earring",
         left_ring="Petrov Ring",
         right_ring="Rajas Ring",
-        back="Intarabus's Cape"
+        back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Fast Cast"+10','Phys. dmg. taken-10%',}},
         }
     sets.aftercast.Idle[1]={}
 

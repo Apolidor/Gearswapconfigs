@@ -70,11 +70,11 @@ function get_sets()
         legs="Nyame Flanchard",
         feet="Lethargy Houseaux +2",
         -- feet="Nyame Sollerets",      odyssey 
-        neck="Fotia Gorget",
+        neck="Rep. Plat. Medal",      --odyssey
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
         right_ear="Ishvara Earring",
-        left_ring="Rufescent Ring",
+        left_ring="Ephramad's Ring",
         -- left_ring="Epaminondas Ring",       aman    gil     nyzulevent
         right_ring="Karieyh Ring",
         back={ name="Sucellos's Cape", augments={'STR+9','Weapon skill damage +10%',}},
@@ -294,9 +294,9 @@ function get_sets()
         -- legs="Malignance Tights",    HTNM
         feet="Nyame Sollerets",
         -- feet="Malignance Boots",    HTNM
-        neck="Asperity Necklace",
+        neck="Null Loop",
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
-        left_ear="Cessance Earring",
+        left_ear="Alabaster Earring",
         right_ear="Sherida Earring",
         left_ring="Chirich Ring +1",
         -- right_ring="Chirich Ring +1",    gil
@@ -331,11 +331,11 @@ function get_sets()
         head="Umuthi Hat",                    
         body="Malignance Tabard",
         hands="Ayanmo Manopolas +2",
-        legs="Bunzi's Pants",
+        legs="Prestige Brais",
         -- legs="Malignance Tights",            HTNM
         feet="Nyame Sollerets",
         -- feet="Malignance Boots",             HTNM
-        neck="Asperity necklace",               --test
+        neck="Null Loop",               --test
         -- neck="Sibyl Scarf",
         waist="Sailfi Belt +1",                 --test
         -- waist="Hachirin-no-obi",
