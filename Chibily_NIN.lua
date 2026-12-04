@@ -99,7 +99,7 @@ function get_sets()
         right_ear="Brutal Earring",
         left_ring="Epona's Ring",
         right_ring="Lehko's ring",
-        back={ name="Andartia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','PhysicalDamage taken-10%'}},
+        back={ name="Andartia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
     }
     sets.aftercast.Idle[1]={}
 
