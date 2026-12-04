@@ -41,6 +41,29 @@ function get_sets()
     sets.precast['Savage Blade'] = set_combine(sets.precast.WSSingle, {
         left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
     })
+    
+    sets.precast['Blade: Shun'] = set_combine(sets.precast.WSSingle, {
+        left_ear="Lugra Earring",
+        right_ear="Lugra Earring +1",
+    })
+    sets.precast['Blade: Metsu'] = set_combine(sets.precast.WSSingle, {
+        left_ear="Lugra Earring",
+        right_ear="Lugra Earring +1",
+    })
+    sets.precast['Blade: Hi'] = set_combine(sets.precast.WSSingle, {
+        right_ear="Lugra Earring +1",
+        right_ring="Lehko's ring",
+    })
+    sets.precast['Blade: Ku'] = set_combine(sets.precast.WSSingle, {
+        left_ear="Lugra Earring",
+        right_ear="Lugra Earring +1",
+        neck="Fotia Gorget",
+        waist="Fotia Belt",
+    })
+    sets.precast['Blade: Ten'] = set_combine(sets.precast.WSSingle, {
+        left_ear="Moonshade Earring",
+        right_ear="Lugra Earring +1",
+    })
 
     --------------------------------------
     -- Midcast sets
@@ -174,7 +197,7 @@ function switch_crossbar(mode)
         send_command('input //xivcrossbar set job-default 2 6 ws "Blade: Hi" t "Blade: Hi"')
         send_command('input //xivcrossbar set job-default 2 7 ws "Blade: Metsu" t "Blade: Metsu"')
         send_command('input //xivcrossbar set job-default 2 8 ws "Blade: Shun" t "Blade: Shun"')
-        send_command('input //xivcrossbar set job-default 2 5 ws "Blade: Chi" t "Blade: Chi"')
+        send_command('input //xivcrossbar set job-default 2 5 ws "Blade: Chi" t "Blade: Ku"')
     end
     if mode == 1 then
         send_command('input //xivcrossbar set job-default 2 6 ws "Savage Blade" t "Savage Blade"')
