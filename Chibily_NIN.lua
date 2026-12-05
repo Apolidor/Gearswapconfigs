@@ -39,14 +39,18 @@ function get_sets()
     }  
     --sets.precast.['ws'] = set_combine(sets.precast.WSSingle, {})
     sets.precast['Savage Blade'] = set_combine(sets.precast.WSSingle, {
+        waist="Sailfi Belt +1",
         left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
     })
     
     sets.precast['Blade: Shun'] = set_combine(sets.precast.WSSingle, {
         left_ear="Lugra Earring",
         right_ear="Lugra Earring +1",
+        neck="Fotia Gorget",
+        waist="Fotia Belt",
     })
     sets.precast['Blade: Metsu'] = set_combine(sets.precast.WSSingle, {
+        waist="Sailfi Belt +1",
         left_ear="Lugra Earring",
         right_ear="Lugra Earring +1",
     })
@@ -55,12 +59,13 @@ function get_sets()
         right_ring="Lehko's ring",
     })
     sets.precast['Blade: Ku'] = set_combine(sets.precast.WSSingle, {
-        left_ear="Lugra Earring",
-        right_ear="Lugra Earring +1",
         neck="Fotia Gorget",
         waist="Fotia Belt",
+        left_ear="Lugra Earring",
+        right_ear="Lugra Earring +1",
     })
     sets.precast['Blade: Ten'] = set_combine(sets.precast.WSSingle, {
+        waist="Sailfi Belt +1",
         left_ear="Moonshade Earring",
         right_ear="Lugra Earring +1",
     })
