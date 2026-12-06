@@ -82,6 +82,15 @@ function get_sets()
         left_ear="Moonshade Earring",
         right_ear="Lugra Earring +1",
     })
+    sets.precast['Blade: Chi'] = set_combine(sets.precast.WSSingle, {
+        ammo="Seething Bomblet +1",
+        -- head="Mochi. Hatsuburi +4",
+        -- feet="Nyame Sollerets",
+        neck="Fotia Gorget",
+        waist="Fotia Belt",
+        left_ear="Moonshade Earring",
+        right_ear="Lugra Earring +1",
+    })
 
     --------------------------------------
     -- Midcast sets
