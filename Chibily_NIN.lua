@@ -28,9 +28,24 @@ function get_sets()
     -- default set
     --WSD, PDL if ATK-Capped
     sets.precast.WSSingle = {
+        -- ammo="Coiste Bodhar",
         head="Hachiya Hatsuburi +2",
-        left_ear="Ishvara Earring",
+        -- head="Hachiya Hatsuburi +4",
+        -- body="Nyame Mail",
+        -- hands="Nyame Gauntlets",
+        -- legs="Nyame Flanchard",  --wsd
+        -- legs="Mpaca's Hose",     --pdl
+        feet="Hattori kyahan +2",
+        -- feet="Hattori kyahan +3",
+        left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
         right_ear="Hattori Earring",
+        -- right_ear="Hattori Earring +2",
+        left_ring="Gere Ring",
+        right_ring="Rajas Ring",
+        -- right_ring="Regal Ring",
+        neck="Ninja Nodowa",
+        -- neck="Ninja Nodowa +2",
+        waist="Sailfi Belt +1",
         back={ name="Andartia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Weapon skill damage +10%',}},
 }
     --PDL and Multi
@@ -44,19 +59,16 @@ function get_sets()
     })
     
     sets.precast['Blade: Shun'] = set_combine(sets.precast.WSSingle, {
-        left_ear="Lugra Earring",
-        right_ear="Lugra Earring +1",
         neck="Fotia Gorget",
         waist="Fotia Belt",
     })
-    sets.precast['Blade: Metsu'] = set_combine(sets.precast.WSSingle, {
-        waist="Sailfi Belt +1",
-        left_ear="Lugra Earring",
-        right_ear="Lugra Earring +1",
-    })
+    sets.precast['Blade: Metsu'] = set_combine(sets.precast.WSSingle, {})
     sets.precast['Blade: Hi'] = set_combine(sets.precast.WSSingle, {
+        ammo="Yetshila +1",
+        -- body="Hattori Ningi +3",
+        -- waist="Gerdr Belt",
+        left_ear="Odr Earring",
         right_ear="Lugra Earring +1",
-        right_ring="Lehko's ring",
     })
     sets.precast['Blade: Ku'] = set_combine(sets.precast.WSSingle, {
         neck="Fotia Gorget",
@@ -65,7 +77,8 @@ function get_sets()
         right_ear="Lugra Earring +1",
     })
     sets.precast['Blade: Ten'] = set_combine(sets.precast.WSSingle, {
-        waist="Sailfi Belt +1",
+        ammo="Seething Bomblet +1",
+        neck="Rep. Plat. Medal"
         left_ear="Moonshade Earring",
         right_ear="Lugra Earring +1",
     })
@@ -94,15 +107,20 @@ function get_sets()
     sets.aftercast.Idle[0]={
         ammo="Seething Bomblet +1",
         head="Ken. Jinpachi +1",
+        -- head="Malignance Chapeau",
         body="Ken. Samue +1",
+        -- body="Mpaca's Doublet",
         hands={ name="Adhemar Wrist. +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
         legs="Mummu Kecks +2",
         feet="Ken. Sune-Ate +1",
-        neck="Moonbeam Nodowa",
-        waist="Anguinus Belt",
+        -- feet="Malignance boots",
+        neck="Ninja Nodowa",
+        -- neck="Ninja Nodowa +2",
+        waist="Windbuffet Belt +1",
         left_ear="Cessance Earring",
+        -- left_ear="Alabaster Earring",
         right_ear="Brutal Earring",
-        left_ring="Epona's Ring",
+        left_ring="Gere Ring",
         right_ring="Lehko's ring",
         back={ name="Andartia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
     }

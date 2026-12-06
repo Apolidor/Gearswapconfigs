@@ -17,7 +17,7 @@ function get_sets()
         main="Gada",
         sub="Irenic Strap",
         --sub="Chanter's Shield", Cidas Cavern NM
-        ammo="Impatiens",
+        ammo="Incantor Stone",
         head="Vanya Hood",
         body="Inyanga Jubbah +2",
         hands="Inyanga Dastanas +1",
@@ -33,8 +33,7 @@ function get_sets()
         -- right_ear="Malignance Earring", Merit Fight
         left_ring="Roller's Ring",
         -- left_ring="Lebeche Ring", Merit Fight
-        right_ring="Bifrost Ring",
-        -- right_ring="Kishar Ring",
+        right_ring="Kishar Ring",
         back={ name="Alaunus's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','"Fast Cast"+10','Spell interruption rate down-10%',}},
         -- back="Fi Follet Cape +1", UNM
         }
@@ -55,15 +54,12 @@ function get_sets()
         main="Raetic Rod +1",
         sub="Sors Shield",
         ammo="Incantor Stone",
-        head="Ebers Cap +2",
-        -- head="Theopany cap +3",
+        head="Theopany cap +3",
         -- head="Kaykaus mitra +1", Cursed 19M xD 400 DP
         body="Ebers Bliaut +2",
-        hands="Inyan. Dastanas +1",
-        -- hands="Theopany mitts +3",
+        hands="Theopany mitts +3",
         legs="Ebers Pantaloons +2",
-        feet="Inyan. Crackows +1",
-        -- feet="Theopany duckbills +3",
+        feet="Theopany duckbills +3",
         -- feet="Kaykaus boots +1", Cursed 17M xD 400 DP
         neck="Cleric's torque +2",
         waist="Hierarch Belt",
@@ -79,7 +75,7 @@ function get_sets()
         back={ name="Alaunus's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+5','"Cure" potency +10%','Spell interruption rate down-10%',}},}
     
     sets.midcast['Curaga']  = {
-        -- body="Theopany Bliaut +3",
+        body="Theopany Bliaut +3",
         back="Twilight Cape",
         }
 
@@ -87,11 +83,11 @@ function get_sets()
         -- main="Bunzi's Rod", Mbose unlock
         -- sub="Ammurapi shield", Kei
         ammo="Hydrocera",
-        head="Theopany Cap", -- +3
+        head="Theopany Cap +3",
         -- body="Theopnay Bliaut +3",
         hands="Inyan. Dastanas +1", -- +2
         -- legs="Chironic hose", at least +30 m.acc.
-        feet="Theopany duckbills", -- +3
+        feet="Theopany duckbills +3",
         -- neck="Erra Pendant",
         -- neck="Jokushu chain", Escha Ru'Aun
         -- waist="Obstinate sash", Odyssey Henwen
@@ -110,7 +106,7 @@ function get_sets()
         -- body="Telchine chasuble", Enhancing Magic Duration 10% Yorcia Weald (U)
         -- hands="Telchine Gloves", Enhancing Magic Duration 10% Yorcia Weald (U)
         -- legs="Telchine Braconi", Enhancing Magic Duration 10% Yorcia Weald (U)
-        feet="Theopany duckbills", -- +3
+        feet="Theopany duckbills +3", -- +3
         -- neck="Incanter's torque", Synergy
         -- waist="Embla sash", Reisenjjima
         -- left_ear="Andoaa Earring",
@@ -146,7 +142,7 @@ function get_sets()
         -- body="Piety Bliaut +3",
         hands="Ebers Mitts +2",
         -- legs="Chironic hose", at least +30 m.acc.
-        -- feet="Theopany duckbills +3",
+        feet="Theopany duckbills +3",
         -- neck="Jokushu chain", Escha Ru'Aun
         -- waist="Luminary sash", Reisenjjima
         -- left_ear="Magnetic Earring",
@@ -160,11 +156,11 @@ function get_sets()
         -- main="Gada", Enhancing Magic Duration 6%
         -- sub="Ammurapi shield", Kei
         -- ammo="Hydrocera", Escha Ru'Aun
-        -- head="Theopany Cap +3",
-        -- body="Theopnay Bliaut +3",
+        head="Theopany Cap +3",
+        body="Theopnay Bliaut +3",
         hands="Inyan. Dastanas +1", -- +2
         -- legs="Shedir Seraweels", Mhaura
-        -- feet="Theopany duckbills +3",
+        feet="Theopany duckbills +3",
         -- neck="Jokushu chain", Escha Ru'Aun
         -- waist="Siegel sash", Abyssea Uleguerand
         -- left_ear="Earthcry Earring", Bia Orb
@@ -182,7 +178,7 @@ function get_sets()
         -- body="Telchine chasuble", Enhancing Magic Duration 10% Yorcia Weald (U)
         -- hands="Regal Cuffs",
         -- legs="Shedir Seraweels",
-        -- feet="Theopany duckbills +3",
+        feet="Theopany duckbills +3",
         -- neck="Jokushu chain", Escha Ru'Aun
         waist="Emphatikos Rope",
         -- left_ear="Magnetic Earring",
@@ -214,11 +210,11 @@ function get_sets()
         -- main="Daybreak", Maiden
         -- sub="Ammurapi shield", Kei
         -- ammo="Hydrocera", Escha Ru'Aun
-        head="Theopany Cap", -- +3
-        -- body="Theopnay Bliaut +3",
+        head="Theopany Cap +3", -- +3
+        body="Theopnay Bliaut +3",
         -- hands="Piety Mitts +3",
-        -- legs="Theophany pantaloons +3",
-        feet="Theopany duckbills", -- +3
+        legs="Theophany pantaloons +3",
+        feet="Theopany duckbills +3", -- +3
         -- neck="Jokushu chain", Escha Ru'Aun
         -- waist="Luminary sash", Reisenjjima
         -- left_ear="Regal Earring",
@@ -281,7 +277,7 @@ function get_sets()
         left_ear="Orison Earring",
         right_ear="Brachyura Earring",
         --left_ring="Roller's Ring",
-        left_ring="Dimmensional ring (Holla)",
+        left_ring="Dim. ring (Holla)",
         right_ring="Warp Ring",
         back="Nexus Cape",}
 
