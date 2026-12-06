@@ -78,7 +78,7 @@ function get_sets()
     })
     sets.precast['Blade: Ten'] = set_combine(sets.precast.WSSingle, {
         ammo="Seething Bomblet +1",
-        neck="Rep. Plat. Medal"
+        neck="Rep. Plat. Medal",
         left_ear="Moonshade Earring",
         right_ear="Lugra Earring +1",
     })
