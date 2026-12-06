@@ -63,13 +63,16 @@ function get_sets()
     --------------------------------------
     -- default set
     sets.precast.WS = {       
-        ammo="Oshasha's Treatise",
+        -- ammo="Oshasha's Treatise",
+        ammo="Coiste Bodhar",      --test
         head="Vitiation Chapeau +3",
+        -- head="Vitiation Chapeau +4",      
         body="Nyame Mail",
         hands="Jhakri Cuffs +2",
+        -- hands="Atrophy Gloves +4",
         legs="Nyame Flanchard",
         feet="Lethargy Houseaux +2",
-        -- feet="Nyame Sollerets",      odyssey 
+        -- feet="Lethargy Houseaux +3",
         neck="Rep. Plat. Medal",      --odyssey
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
@@ -77,7 +80,7 @@ function get_sets()
         left_ring="Ephramad's Ring",
         -- left_ring="Epaminondas Ring",       aman    gil     nyzulevent
         right_ring="Karieyh Ring",
-        back={ name="Sucellos's Cape", augments={'STR+9','Weapon skill damage +10%',}},
+        back={ name="Sucellos's Cape", augments={'STR+20','Weapon skill damage +10%',}},
     }        
     sets.precast['Savage Blade'] = set_combine(sets.precast.WS, {})
     sets.precast['Sanguine Blade'] = set_combine(sets.precast.WS, {})
