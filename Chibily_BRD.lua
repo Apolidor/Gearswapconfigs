@@ -56,8 +56,7 @@ function get_sets()
     sets.midcast.songsetup = {
         main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
         sub="Legato Dagger",
-        range="Terpander",
-        -- range="Daurdabla",
+        range="Daurdabla",
         body="Fili Hongreline +2",
         legs="Inyanga Shalwar +2",
         neck="Moonbow Whistle +1",
