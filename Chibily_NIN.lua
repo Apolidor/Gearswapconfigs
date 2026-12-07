@@ -28,7 +28,7 @@ function get_sets()
     -- default set
     --WSD, PDL if ATK-Capped
     sets.precast.WSSingle = {
-        -- ammo="Coiste Bodhar",
+        ammo="Coiste Bodhar",
         head="Hachiya Hatsuburi +2",
         -- head="Hachiya Hatsuburi +4",
         -- body="Nyame Mail",
@@ -232,7 +232,7 @@ function switch_crossbar(mode)
         send_command('input //xivcrossbar set job-default 2 6 ws "Blade: Hi" t "Blade: Hi"')
         send_command('input //xivcrossbar set job-default 2 7 ws "Blade: Metsu" t "Blade: Metsu"')
         send_command('input //xivcrossbar set job-default 2 8 ws "Blade: Shun" t "Blade: Shun"')
-        send_command('input //xivcrossbar set job-default 2 5 ws "Blade: Chi" t "Blade: Ku"')
+        send_command('input //xivcrossbar set job-default 2 5 ws "Blade: Ku" t "Blade: Ku"')
     end
     if mode == 1 then
         send_command('input //xivcrossbar set job-default 2 6 ws "Savage Blade" t "Savage Blade"')
