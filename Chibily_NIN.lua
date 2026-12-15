@@ -29,8 +29,7 @@ function get_sets()
     --WSD, PDL if ATK-Capped
     sets.precast.WSSingle = {
         ammo="Coiste Bodhar",
-        head="Hachiya Hatsuburi +2",
-        -- head="Hachiya Hatsuburi +4",
+        head="Hachiya Hatsuburi +4",
         -- body="Nyame Mail",
         -- hands="Nyame Gauntlets",
         -- legs="Nyame Flanchard",  --wsd

@@ -15,7 +15,7 @@ function get_sets()
     --sets.precast.JA['ja'] = {}
     sets.precast.FC = {
         main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
-        sub="genbu's shield",
+        sub="genmei shield",
         head="Fili Calot +2",
         -- head="Fili Calot +3",
         body="Inyanga Jubbah +2",
