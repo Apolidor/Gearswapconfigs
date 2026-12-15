@@ -30,9 +30,9 @@ function get_sets()
     sets.precast.WSSingle = {
         ammo="Coiste Bodhar",
         head="Hachiya Hatsuburi +4",
-        -- body="Nyame Mail",
-        -- hands="Nyame Gauntlets",
-        -- legs="Nyame Flanchard",  --wsd
+        body="Nyame Mail",
+        hands="Nyame Gauntlets",
+        legs="Nyame Flanchard",  --wsd
         -- legs="Mpaca's Hose",     --pdl
         feet="Hattori kyahan +2",
         -- feet="Hattori kyahan +3",

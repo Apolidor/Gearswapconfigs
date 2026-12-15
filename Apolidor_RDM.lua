@@ -82,7 +82,8 @@ function get_sets()
         right_ring="Karieyh Ring",
         back={ name="Sucellos's Cape", augments={'STR+20','Weapon skill damage +10%',}},
     }        
-    sets.precast['Savage Blade'] = set_combine(sets.precast.WS, {})
+    sets.precast['Savage Blade'] = set_combine(sets.precast.WS, {
+        left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},})
     sets.precast['Sanguine Blade'] = set_combine(sets.precast.WS, {})
     sets.precast['Requiescat'] = set_combine(sets.precast.WS, {})
     sets.precast['Chant du Cygne'] = set_combine(sets.precast.WS, {})
