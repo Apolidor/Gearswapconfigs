@@ -15,7 +15,7 @@ function get_sets()
     --sets.precast.JA['ja'] = {}
     sets.precast.FC = {
         main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
-        sub="genmei shield",
+        sub="Genmei Shield",
         head="Fili Calot +2",
         -- head="Fili Calot +3",
         body="Inyanga Jubbah +2",
@@ -47,7 +47,7 @@ function get_sets()
         left_ear="Moonshade Earring",
         right_ear="Ishvara Earring",
         back={ name="Intarabus's Cape", augments={'STR+20','Weapon skill damage +10%',}},}   
-             
+
     sets.precast['Savage Blade'] = set_combine(sets.precast.WS, {})
 
     --------------------------------------
@@ -128,7 +128,7 @@ function get_sets()
     -- weapon_mode        
     sets.aftercast.Weapon[0]={
         main="Naegling",
-        sub="Genbu's Shield",
+        sub="Genmei Shield",
         }       
     sets.aftercast.Weapon[1]={}    
 
@@ -158,15 +158,14 @@ function midcast(spell)
         else
             equip(sets.midcast.songbuff)
         end
-
         if string.find(spell.english,'Minuet') then 
             equip(sets.midcast.minuet)
         elseif string.find(spell.english,'March') then
             equip(sets.midcast.march)
         end
-    
-        
-        
+    elseif spell.english == 'Spectral Jig' and buffactive.Sneak then
+        cast_delay(0.2)
+        send_command('cancel Sneak')        
     end
     -- if string.find(spell.english,'part of the name') then 
     --     equip(sets.midcast.magic)
