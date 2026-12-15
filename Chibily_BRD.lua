@@ -36,14 +36,19 @@ function get_sets()
     -- Weaponskill sets
     --------------------------------------
     -- default set
-    sets.precast.WS = {}        
-    sets.precast['Savage Blade'] = set_combine(sets.precast.WS, {
+    sets.precast.WS = {
+        head="Nyame Helm",
+        body="Nyame Mail",
+        hands="Nyame Gauntlets",
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
         Neck="Rep. Plat. Medal",
         waist="Sailfi Belt +1",
         left_ear="Moonshade Earring",
         right_ear="Ishvara Earring",
-        back={ name="Intarabus's Cape", augments={'STR+20','Weapon skill damage +10%',}},
-    })
+        back={ name="Intarabus's Cape", augments={'STR+20','Weapon skill damage +10%',}},}   
+             
+    sets.precast['Savage Blade'] = set_combine(sets.precast.WS, {})
 
     --------------------------------------
     -- Midcast sets
