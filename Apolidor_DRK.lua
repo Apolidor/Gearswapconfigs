@@ -19,6 +19,7 @@ function get_sets()
     sets.precast.JA['Dark Seal'] = {head={ name="Fallen's Burgeonet +4", augments={'Enhances "Dark Seal" effect',}}}  
 	sets.precast.JA['Blood Weapon'] = {body={ name="Fall. Cuirass +3", augments={'Enhances "Blood Weapon" effect',}}}
     sets.precast.FC = {                     --63%
+        -- main="Shukuyu's Scythe", --13%
         ammo="Sapience Orb",                --2%    
 		head={ name="Carmine Mask", augments={'Accuracy+15','Mag. Acc.+10','"Fast Cast"+3',}}, --12%
 		--head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}}, --14%       abjuration  gil
@@ -53,7 +54,7 @@ function get_sets()
         neck={ name="Abyssal Beads +2", augments={'Path: A',}},
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear="Thrud Earring",
-        right_ear="Heathen's Earring +1",
+        right_ear="Heathen's Earring",
         -- right_ear="Heathen Earring +2",      sky/sea
         left_ring="Karieyh Ring",
 		--left_ring="Epaminondas's Ring",       aman    gil     nyzulevent
@@ -86,7 +87,7 @@ function get_sets()
         neck={ name="Abyssal Beads +2", augments={'Path: A',}},
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
-        right_ear="Heathen's Earring +1",
+        right_ear="Heathen's Earring",
         -- right_ear="Heathen Earring +2",      sky/sea
         right_ring="Ephramad's Ring",
         left_ring="Regal Ring",
@@ -224,7 +225,6 @@ end
         main="Misanthropy",
 	    sub="Khonsu",
 		range="Ullr", 
-	    sub="Kaja Grip",
         head={ name="Fallen's Burgeonet +4", augments={'Enhances "Dark Seal" effect',}},
         body={ name="Valorous Mail", augments={'"Drain" and "Aspir" potency +5','CHR+1','Quadruple Attack +2','Accuracy+13 Attack+13',}},
         -- ???body="Carm. Sc. Mail +1",       abjuration  gil
@@ -301,11 +301,11 @@ end
         left_ring="Meridian Ring",
         right_ring="Bomb Queen Ring",
 		--right_ring="Gelatinous Ring +1",     UNM
+        back="Xucau Mantle",
         }
     sets.midcast.Absorb = {   
 	    sub="Khonsu",
 		range="Ullr",
-	    sub="Kaja Grip",
         head="Ig. Burgeonet +3",
         body="Nyame mail",
 		--body="Carmine Scale Mail +1",       abjuration  gil
@@ -324,7 +324,6 @@ end
     sets.midcast['Stun'] = {   
 	    sub="Khonsu",
 		range="Ullr",
-	    sub="Kaja Grip",
         head={ name="Carmine Mask", augments={'Accuracy+15','Mag. Acc.+10','"Fast Cast"+3',}},
 		--head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}},       abjuration  gil
         body="Nyame mail",
@@ -343,7 +342,6 @@ end
     sets.midcast.Impact = {
 	    sub="Khonsu",
 		range="Ullr",
-	    sub="Kaja Grip",
         body="Twilight Cloak",
         hands={ name="Fall. Fin. Gaunt. +3", augments={'Enhances "Diabolic Eye" effect',}},
         legs={ name="Eschite Cuisses", augments={'"Mag.Atk.Bns."+25','"Conserve MP"+6','"Fast Cast"+5',}},
