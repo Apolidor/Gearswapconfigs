@@ -227,7 +227,7 @@ function get_sets()
         }
 
     sets.midcast.enfeeblingduration  = set_combine(sets.midcast.enfeeblingskill, {
-        range="Kaja Bow",
+        range="Ullr",
         --hands="Regal Cuffs"           omen ou
         right_ring="Kishar Ring",
         left_ear="Snotra Earring",
@@ -236,7 +236,7 @@ function get_sets()
         })
     
     sets.midcast.enfeeblingaccuracy  = set_combine(sets.midcast.enfeeblingskill, {     
-        range="Kaja Bow",
+        range="Ullr",
         -- body="Atrophy Tabard +3",
         waist="Acuity belt +1",
         -- waist="Acuity belt +1", --lustreless scale

@@ -84,6 +84,9 @@ function get_sets()
     })
     --single            dex80           5,0     10,19   13         
     sets.precast['Rudra\'s Storm'] = set_combine(sets.precast.WSSingle, {})
+    sets.precast['Savage Blade'] = set_combine(sets.precast.WSSingle, {
+        left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
+    })
 
 
     --------------------------------------
