@@ -59,9 +59,9 @@ function get_sets()
         body="Azimuth Coat +2",
         hands="Geo. Mitaines",
         legs="Mallquis Trews +1",
-        feet"=Bagua Sandals",
+        feet="Bagua Sandals",
         neck="Bagua Charm +2",
-        waist="Fucho-no Obi",
+        waist="Fucho-no-Obi",
         left_ear="Gna Earring",
         right_ear="Azimuth Earring",
         left_ring="Stikini Ring +1",
@@ -126,13 +126,46 @@ end
 -- Stances
 -------------------------------------------------------------------------------------------------------------------
 function self_command(command)
-    if command:lower() == 'switchgear' then gear_mode = (gear_mode+1)%2 end
-    if command:lower() == 'gear1' then gear_mode = 0 end
-    if command:lower() == 'gear2' then gear_mode = 1 end
+    if command:lower() == 'switchgear' then gear_mode = (gear_mode+1)%1 end
     equip(sets.aftercast.Idle[gear_mode])
 
-    if command:lower() == 'switchweapon' then weapon_mode = (weapon_mode+1)%2 end
-    if command:lower() == 'weapon1' then weapon_mode = 0 end
-    if command:lower() == 'weapon2' then weapon_mode = 1 end
+    if command:lower() == 'switchweapon' then weapon_mode = (weapon_mode+1)%1 end
     equip(sets.aftercast.Weapon[weapon_mode])
+    switch_statustext(gear_mode,weapon_mode)
+	switch_crossbar(weapon_mode)	    
+end
+
+function switch_statustext(gear_mode,weapon_mode)
+    if gear_mode == 0 then
+        gear_description = "refresh______"
+    elseif gear_mode == 1 then
+        gear_description = "DT/Burst_____"
+    elseif gear_mode == 2 then
+        gear_description = "Endamage_____"
+    end
+    if weapon_mode == 0 then
+        weapon_description = "Club"
+    elseif weapon_mode == 1 then
+        weapon_description = "Dagger"
+    elseif weapon_mode == 2 then
+        weapon_description = "Endamage 0"
+    elseif weapon_mode == 3 then
+        weapon_description = "Endamage"
+    end
+    send_command('input //text status text Gear:'..gear_description..' Weapon:'..weapon_description)
+end
+
+function switch_crossbar(mode)
+	if mode == 0 then
+        -- send_command('input //xivcrossbar set job-default 2 6 ws "Savage Blade" t "Savage Blade"')
+        -- send_command('input //xivcrossbar set job-default 2 7 ws "Requiescat" t "Requiescat"')
+        -- send_command('input //xivcrossbar set job-default 2 8 ws "Spirits Within" t "Spirits Within"')
+        -- send_command('input //xivcrossbar set job-default 2 5 ws "Sanguine Blade" t "Sanguine Blade"')
+    end
+    
+    if mode == 1 then
+        -- send_command('input //xivcrossbar set job-default 2 6 ws "Aeolian Edge" t "Aeolian Edge"')
+    end
+
+
 end
