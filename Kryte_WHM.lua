@@ -27,7 +27,7 @@ function get_sets()
         head="Ebers Cap +2",
         body="Inyanga Jubbah +2",
         hands={ name="Fanatic Gloves", augments={'MP+50','Healing magic skill +8','"Conserve MP"+5','"Fast Cast"+5',}}, -- Ingrid Sinister Reign Augment: Fast Cast+5/7
-        legs="Inyanga Shalwar +1",
+        legs="Ayanmo Cosciales +1",
         -- legs="Volte Brais", Dynamis Sandoria D
         feet="Inyan. Crackows +1",
         -- feet="Regal Pumps +1", UNM
