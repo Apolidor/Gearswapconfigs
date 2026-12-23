@@ -332,49 +332,38 @@ end
 -------------------------------------------------------------------------------------------------------------------
 function self_command(command)
     if command:lower() == 'switchgear' then gear_mode = (gear_mode+1)%2 end
-    if command:lower() == 'gear1' then gear_mode = 0 end
-    if command:lower() == 'gear2' then gear_mode = 1 end
-    if command:lower() == 'gear3' then gear_mode = 2 end
-    if command:lower() == 'gear4' then gear_mode = 3 end
     equip(sets.aftercast.Idle[gear_mode])
 
     if command:lower() == 'switchweapon' then weapon_mode = (weapon_mode+1)%7 end
-    if command:lower() == 'weapon1' then weapon_mode = 0 end
-    if command:lower() == 'weapon2' then weapon_mode = 1 end
-    if command:lower() == 'weapon3' then weapon_mode = 2 end
-    if command:lower() == 'weapon4' then weapon_mode = 3 end
     equip(sets.aftercast.Weapon[weapon_mode])
-	switch_crossbar(weapon_mode)	    
-    
     switch_statustext(gear_mode,weapon_mode)
+	switch_crossbar(weapon_mode)	
 
+    -- update_ws_sets() 
 end
 
 function switch_statustext(gear_mode,weapon_mode)
-    if gear_mode == 0 then
-        gear_description = "TP-Gear"
-    elseif gear_mode == 1 then
-        gear_description = "DamageTaken"
-    -- elseif gear_mode == 2 then
-    --    geardescription = "SubtleBlow"
-    end
 
-    if weapon_mode == 0 then
-        weapon_description = "Great Axe"
-    elseif weapon_mode == 1 then
-        weapon_description = "Great Axe"
-    elseif weapon_mode == 2 then
-        weapon_description = "Great Sword"
-    elseif weapon_mode == 3 then
-        weapon_description = "Sword"
-    elseif weapon_mode == 4 then
-        weapon_description = "Dual Axe"
-    elseif weapon_mode == 5 then
-        weapon_description = "Polearm"
-    elseif weapon_mode == 6 then
-        weapon_description = "Club"
-    end
-    send_command('input //text status text Gear:'..gear_description..' Weapon:'..weapon_description)
+    local gear_description = ({
+        [0] = 'TP',
+        [1] = 'DT'
+    })[gear_mode] or 'Unknown'
+
+    local weapon_description = ({
+        [0] = 'Great Axe',
+        [1] = 'Great Axe',
+        [2] = 'Great Sword',
+        [3] = 'Sword',
+        [4] = 'Dual Axe',
+        [5] = 'Polearm',
+        [6] = 'Club'
+    })[weapon_mode] or 'Unknown'
+
+    send_command(
+        'lua c JobHUD status "' ..
+        gear_description .. '" "' ..
+        weapon_description .. '"'
+    )
 end
 
 function switch_crossbar(mode)

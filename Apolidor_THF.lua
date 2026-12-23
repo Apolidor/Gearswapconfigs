@@ -212,25 +212,30 @@ function self_command(command)
 
     if command:lower() == 'switchweapon' then weapon_mode = (weapon_mode+1)%3 end
     equip(sets.aftercast.Weapon[weapon_mode])
-  
     switch_statustext(gear_mode,weapon_mode)
-	switch_crossbar(weapon_mode)	    
+	switch_crossbar(weapon_mode)	   
+
+    -- update_ws_sets()     
 end
 
 function switch_statustext(gear_mode,weapon_mode)
-    if gear_mode == 0 then
-        gear_description = "TP-Build______"
-    elseif gear_mode == 1 then
-        gear_description = "TreasureHunter"
-    end
-    if weapon_mode == 0 then
-        weapon_description = "Dagger"
-    elseif weapon_mode == 1 then
-        weapon_description = "DaggerTH"
-    elseif weapon_mode == 2 then
-        weapon_description = "Sword"
-    end
-    send_command('input //text status text Gear:'..gear_description..' Weapon:'..weapon_description)
+
+    local gear_description = ({
+        [0] = 'TP-Build',
+        [1] = 'TreasureHunter'
+    })[gear_mode] or 'Unknown'
+
+    local weapon_description = ({
+        [0] = 'Dagger',
+        [1] = 'DaggerTH',
+        [2] = 'Sword'
+    })[weapon_mode] or 'Unknown'
+
+    send_command(
+        'lua c JobHUD status "' ..
+        gear_description .. '" "' ..
+        weapon_description .. '"'
+    )
 end
 
 function switch_crossbar(mode)

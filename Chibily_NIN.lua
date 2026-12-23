@@ -212,21 +212,21 @@ function self_command(command)
     equip(sets.aftercast.Weapon[weapon_mode])
     switch_statustext(gear_mode,weapon_mode)
 	switch_crossbar(weapon_mode)	
+
+    -- update_ws_sets()    
 end
 
 function switch_statustext(gear_mode,weapon_mode)
-    if gear_mode == 0 then
-        gear_description = "TP___________"
-    elseif gear_mode == 1 then
-        gear_description = "TP-HighATK___"
-    end
 
-    if weapon_mode == 0 then
-        weapon_description = "Katana"
-    elseif weapon_mode == 1 then
-        weapon_description = "Sword"
-    end
-    send_command('input //text status text Gear:'..gear_description..' Weapon:'..weapon_description)
+    local gear_description = ({
+        [0] = 'TP-LowATK',
+        [1] = 'TP-HighATK'
+    })[gear_mode] or 'Unknown'
+
+    local weapon_description = ({
+        [0] = 'Katana',
+        [1] = 'Sword'
+    })[weapon_mode] or 'Unknown'
 end
 
 function switch_crossbar(mode)

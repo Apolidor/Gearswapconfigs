@@ -8,7 +8,7 @@ function get_sets()
     weapon_mode = weapon_mode or 0
 
     switch_statustext(gear_mode, weapon_mode)
-    
+
     durationspells = Set { 
         -- enhancing spells
         "Haste","Haste II",
@@ -458,7 +458,7 @@ function status_change(new_status, old_status)
         if gear_mode == 0 then 
             equip(sets.aftercast.refresh)
         end
-        equip({legs="Carmine Cuisses +1"})
+        -- equip({legs="Carmine Cuisses +1"})
     elseif
         new_status == 'Engaged' then
         equip(sets.aftercast.Idle[gear_mode])
@@ -475,27 +475,31 @@ function self_command(command)
     if command:lower() == 'switchweapon' then weapon_mode = (weapon_mode+1)%4 end
     equip(sets.aftercast.Weapon[weapon_mode])
     switch_statustext(gear_mode,weapon_mode)
-	switch_crossbar(weapon_mode)	    
+	switch_crossbar(weapon_mode)	
+
+    -- update_ws_sets()    
 end
 
 function switch_statustext(gear_mode,weapon_mode)
-    if gear_mode == 0 then
-        gear_description = "TP/Nuke______"
-    elseif gear_mode == 1 then
-        gear_description = "DT/Burst_____"
-    elseif gear_mode == 2 then
-        gear_description = "Endamage_____"
-    end
-    if weapon_mode == 0 then
-        weapon_description = "Sword"
-    elseif weapon_mode == 1 then
-        weapon_description = "Dagger"
-    elseif weapon_mode == 2 then
-        weapon_description = "Endamage 0"
-    elseif weapon_mode == 3 then
-        weapon_description = "Endamage"
-    end
-    send_command('input //text status text Gear:'..gear_description..' Weapon:'..weapon_description)
+
+    local gear_description = ({
+        [0] = 'TP/Nuke',
+        [1] = 'DT/Burst',
+        [2] = 'Endamage'
+    })[gear_mode] or 'Unknown'
+
+    local weapon_description = ({
+        [0] = 'Sword',
+        [1] = 'Dagger',
+        [2] = 'Endamage 0',
+        [3] = 'Endamage'
+    })[weapon_mode] or 'Unknown'
+
+    send_command(
+        'lua c JobHUD status "' ..
+        gear_description .. '" "' ..
+        weapon_description .. '"'
+    )
 end
 
 function switch_crossbar(mode)

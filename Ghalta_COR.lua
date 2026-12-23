@@ -172,8 +172,9 @@ function self_command(command)
     if command:lower() == 'switchweapon' then weapon_mode = (weapon_mode+1)%2 end
     equip(sets.aftercast.Weapon[weapon_mode])
     switch_statustext(gear_mode,weapon_mode)
-	switch_crossbar(weapon_mode)	    
-    
+	switch_crossbar(weapon_mode)
+
+    -- update_ws_sets()        
 end
 
 function switch_statustext(gear_mode,weapon_mode)

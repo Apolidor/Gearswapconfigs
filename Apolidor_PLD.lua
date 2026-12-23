@@ -278,30 +278,35 @@ end
 -- Stances
 -------------------------------------------------------------------------------------------------------------------
 function self_command(command)
-    if command:lower() == 'switchgear' then gear_mode = (gear_mode+1)%1 end
+    if command:lower() == 'switchgear' then gear_mode = (gear_mode+1)%3 end
     equip(sets.aftercast.Idle[gear_mode])
 
     if command:lower() == 'switchweapon' then weapon_mode = (weapon_mode+1)%1 end
     equip(sets.aftercast.Weapon[weapon_mode])
     switch_statustext(gear_mode,weapon_mode)
-	switch_crossbar(weapon_mode)	    
+	switch_crossbar(weapon_mode)	
+
+    -- update_ws_sets()        
     
 end
 
 function switch_statustext(gear_mode,weapon_mode)
-    -- geardescription
-    if gear_mode == 0 then
-        gear_description = "TP-Build_____"
-    elseif gear_mode == 1 then
-        gear_description = "DamageTaken__"
-    end
 
-    if weapon_mode == 0 then
-        weapon_description = "Sword"
-    elseif weapon_mode == 1 then
-        weapon_description = "subweaponset"
-    end
-    send_command('input //text status text Gear:'..gear_description..' Weapon:'..weapon_description)
+    local gear_description = ({
+        [0] = 'TP',
+        [1] = 'DT'
+    })[gear_mode] or 'Unknown'
+
+    local weapon_description = ({
+        [0] = 'Sword',
+        [1] = 'Subweaponset'
+    })[weapon_mode] or 'Unknown'
+
+    send_command(
+        'lua c JobHUD status "' ..
+        gear_description .. '" "' ..
+        weapon_description .. '"'
+    )
 end
 function switch_crossbar(mode)
 

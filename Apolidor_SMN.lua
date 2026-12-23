@@ -8,7 +8,7 @@ function get_sets()
     weapon_mode = weapon_mode or 0
 
     switch_statustext(gear_mode, weapon_mode)
-    
+
     avatar = "none"
 
     --------------------------------------
@@ -395,6 +395,18 @@ function aftercast(spell)
         equip(set_combine(sets.aftercast.Idle[gear_mode],sets.aftercast.Weapon[weapon_mode]))	
 	end
 end
+
+function status_change(new_status, old_status)
+    if new_status == 'Idle' then
+        if gear_mode == 0 then 
+            equip(sets.aftercast.refresh)
+        end
+        -- equip({legs="Carmine Cuisses +1"})
+    elseif
+        new_status == 'Engaged' then
+        equip(sets.aftercast.Idle[gear_mode])
+    end
+end
 -------------------------------------------------------------------------------------------------------------------
 -- Stances
 -------------------------------------------------------------------------------------------------------------------
@@ -408,21 +420,24 @@ function self_command(command)
 end
 
 function switch_statustext(gear_mode,weapon_mode)
-    if gear_mode == 0 then
-        gear_description = "Refresh______"
-    elseif gear_mode == 1 then
-        gear_description = "Perpetuation_"
-    elseif gear_mode == 2 then
-        gear_description = "Mythic_______"
-    end
-    if weapon_mode == 0 then
-        weapon_description = "Scythe"
-    elseif weapon_mode == 1 then
-        weapon_description = "GreatSword"
-    elseif weapon_mode == 2 then
-        weapon_description = "Sword"
-    end
-    send_command('input //text status text Gear:'..gear_description..' Weapon:'..weapon_description)
+
+    local gear_description = ({
+        [0] = 'Refresh',
+        [1] = 'Perpetuation',
+        [2] = 'Mythic'
+    })[gear_mode] or 'Unknown'
+
+    local weapon_description = ({
+        [0] = 'Staff',
+        [1] = 'GreatSword',
+        [2] = 'Sword'
+    })[weapon_mode] or 'Unknown'
+
+    send_command(
+        'lua c JobHUD status "' ..
+        gear_description .. '" "' ..
+        weapon_description .. '"'
+    )
 end
 
 function change_crossbar()

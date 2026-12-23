@@ -338,7 +338,9 @@ function self_command(command)
     if command:lower() == 'switchweapon' then weapon_mode = (weapon_mode+1)%1 end
     equip(sets.aftercast.Weapon[weapon_mode])
     switch_statustext(gear_mode,weapon_mode)
-	switch_crossbar(weapon_mode)	    
+	switch_crossbar(weapon_mode)	
+
+    -- update_ws_sets()        
 
     if command:lower() == 'switchelement' then 
         if dle_stance == 1 then
@@ -483,22 +485,24 @@ function self_command(command)
 end
 
 function switch_statustext(gear_mode,weapon_mode)
-    -- geardescription
-    if gear_mode == 0 then
-        gear_description = "MAB/Refresh__"
-    elseif gear_mode == 1 then
-        gear_description = "MAcc/Death___"  
-    elseif gear_mode == 2 then
-        gear_description = "Burst/DT_____"  
-    end
 
-        if weapon_mode == 0 then
-            weapon_description = "Staff"
-        elseif weapon_mode == 1 then
-            weapon_description = "subweaponset"
-        end
-        send_command('input //text status text Gear:'..gear_description..' Weapon:'..weapon_description)
-    end
+    local gear_description = ({
+        [0] = 'MAB/Refresh',
+        [1] = 'MAcc/Death',
+        [2] = 'Burst/DT'
+    })[gear_mode] or 'Unknown'
+
+    local weapon_description = ({
+        [0] = 'Staff',
+        [1] = 'Subweapon Set'
+    })[weapon_mode] or 'Unknown'
+
+    send_command(
+        'lua c JobHUD status "' ..
+        gear_description .. '" "' ..
+        weapon_description .. '"'
+    )
+end
     function switch_crossbar(mode)
     
         -- if mode == 0 then
