@@ -3,6 +3,17 @@ require '../auto.lua'
 require '../pup.lua'
 
 function get_sets()
+    --------------------------------------
+    -- Variables
+    --------------------------------------
+    gear_mode = gear_mode or 0
+    weapon_mode = weapon_mode or 0
+
+    switch_statustext(gear_mode, weapon_mode)
+
+    --------------------------------------
+    -- Precast sets
+    --------------------------------------
     sets.precast = {}
     sets.precast.JA = {}
     

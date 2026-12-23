@@ -4,8 +4,10 @@ function get_sets()
     --------------------------------------
     -- Variables
     --------------------------------------
-    gear_mode = 0
-    weapon_mode = 0
+    gear_mode = gear_mode or 0
+    weapon_mode = weapon_mode or 0
+
+    switch_statustext(gear_mode, weapon_mode)
 
     --------------------------------------
     -- Precast sets

@@ -4,8 +4,10 @@ function get_sets()
     --------------------------------------
     -- Variables
     --------------------------------------
-    gear_mode = 0
-    weapon_mode = 0
+    gear_mode = gear_mode or 0
+    weapon_mode = weapon_mode or 0
+
+    switch_statustext(gear_mode, weapon_mode)
 
     --------------------------------------
     -- Precast sets
@@ -577,30 +579,28 @@ function self_command(command)
 end
 
 function switch_statustext(gear_mode,weapon_mode)
-    if gear_mode == 0 then
-        gear_description = "TP-LowATK____"
-    elseif gear_mode == 1 then
-        gear_description = "TP-HighATK___"
-    elseif gear_mode == 2 then
-        gear_description = "TP-Build_____"
-    elseif gear_mode == 3 then
-        gear_description = "SubtleBlow___"
-    end
 
-    if weapon_mode == 0 then
-        weapon_description = "GreatSword"
-    elseif weapon_mode == 1 then
-        weapon_description = "Scythe"
-    elseif weapon_mode == 2 then
-        weapon_description = "Sword"
-    elseif weapon_mode == 3 then
-        weapon_description = "Club"
-    elseif weapon_mode == 4 then
-        weapon_description = "Hand2Hand"
-    elseif weapon_mode == 5 then
-        weapon_description = "Great Axe"
-    end
-    send_command('input //text status text Gear:'..gear_description..' Weapon:'..weapon_description)
+    local gear_description = ({
+        [0] = 'TP-LowATK',
+        [1] = 'TP-HighATK',
+        [2] = 'TP-Build',
+        [3] = 'SubtleBlow'
+    })[gear_mode] or 'Unknown'
+
+    local weapon_description = ({
+        [0] = 'GreatSword',
+        [1] = 'Scythe',
+        [2] = 'Sword',
+        [3] = 'Club',
+        [4] = 'Hand2Hand',
+        [5] = 'Great Axe'
+    })[weapon_mode] or 'Unknown'
+
+    send_command(
+        'lua c JobHUD status "' ..
+        gear_description .. '" "' ..
+        weapon_description .. '"'
+    )
 end
 
 function switch_crossbar(mode)
