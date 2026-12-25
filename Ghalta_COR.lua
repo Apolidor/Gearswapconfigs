@@ -32,7 +32,7 @@ function get_sets()
     --------------------------------------
     --WSD, PDL if ATK-Capped
     sets.precast.WSSingle = {
-        body="Laksamana's Frac +2",
+        body="Raylesse Jerkin",
         -- body="Laksamana's Frac +4",
         hands="Meghanada Gloves",
         left_ring="Karieyh Ring", 

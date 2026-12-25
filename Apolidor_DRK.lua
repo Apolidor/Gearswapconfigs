@@ -110,7 +110,7 @@ function get_sets()
         left_ring="Niqmaddu Ring",
         back={ name="Ankou's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Damage taken-5%',}},}
     
-function update_ws_sets()
+    function update_ws_sets()
         if gear_mode == 0 then
             sets.precast.WSSingle = sets.precast.WSSingleLowATK
             sets.precast.WSMulti = sets.precast.WSMultiLowATK
@@ -481,6 +481,7 @@ end
         head="Ig. Burgeonet +3",
         }    
  
+    update_ws_sets()
 end
 
 -------------------------------------------------------------------------------------------------------------------
