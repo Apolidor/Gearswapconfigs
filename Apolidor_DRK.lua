@@ -14,14 +14,14 @@ function get_sets()
     --------------------------------------
     sets.precast = {}
     sets.precast.JA = {}
-	sets.precast.JA['Arcane Circle'] = {feet="Ignominy Sollerets +3"}   --feet="Ignominy Sollerets +4"  limbus
+	sets.precast.JA['Arcane Circle'] = {feet="Ignominy Sollerets +4"}
     sets.precast.JA['Nether Void'] = {legs="Heath. Flanchard +2"}       --legs="Heath. Flanchard +3"    sortie
     sets.precast.JA['Last Resort'] = {feet="Fallen's sollerets",back="Ankou's Mantle"}
     sets.precast.JA['Weapon Bash'] = {hands="Ig. Gauntlets +3"} 
     sets.precast.JA['Dark Seal'] = {head={ name="Fallen's Burgeonet +4", augments={'Enhances "Dark Seal" effect',}}}  
 	sets.precast.JA['Blood Weapon'] = {body={ name="Fall. Cuirass +3", augments={'Enhances "Blood Weapon" effect',}}}
     sets.precast.FC = {                     --63%
-        -- main="Shukuyu's Scythe", --13%
+        main="Shukuyu's Scythe", --13%
         ammo="Sapience Orb",                --2%    
 		head={ name="Carmine Mask", augments={'Accuracy+15','Mag. Acc.+10','"Fast Cast"+3',}}, --12%
 		--head={ name="Carmine Mask +1", augments={'Accuracy+20','Mag. Acc.+12','"Fast Cast"+4',}}, --14%       abjuration  gil
@@ -230,7 +230,7 @@ end
         head={ name="Fallen's Burgeonet +4", augments={'Enhances "Dark Seal" effect',}},
         body={ name="Valorous Mail", augments={'"Drain" and "Aspir" potency +5','CHR+1','Quadruple Attack +2','Accuracy+13 Attack+13',}},
         -- ???body="Carm. Sc. Mail +1",       abjuration  gil
-        hands={ name="Fall. Fin. Gaunt. +3", augments={'Enhances "Diabolic Eye" effect',}},
+        hands={ name="Fall. Fin. Gaunt. +4", augments={'Enhances "Diabolic Eye" effect',}},
 		legs="Heathen's Flanchard +2",
 		-- legs="Heathen's Flanchard +3",
         feet="Ratri Sollerets",
@@ -251,8 +251,7 @@ end
         -- head="Ig. Burgeonet +4",
         body="Demon's Harness",
 		--body="Carmine Scale Mail +1",       abjuration  gil
-        hands={ name="Fall. Fin. Gaunt. +3", augments={'Enhances "Diabolic Eye" effect',}},
-		--hands={ name="Fall. Fin. Gaunt. +4", augments={'Enhances "Diabolic Eye" effect',}},
+        hands={ name="Fall. Fin. Gaunt. +4", augments={'Enhances "Diabolic Eye" effect',}},
 		legs="Heathen's flanchard +2",
 		-- legs="Heathen's flanchard +3",   sortie
         feet="Ratri Sollerets",
@@ -272,7 +271,7 @@ end
         ammo="Seething Bomblet +1",
         head={ name="Jumalik Helm", augments={'MND+10','"Mag.Atk.Bns."+15','Magic burst dmg.+10%','"Refresh"+1',}},
         body={ name="Fall. Cuirass +3", augments={'Enhances "Blood Weapon" effect',}},
-        hands={ name="Fall. Fin. Gaunt. +3", augments={'Enhances "Diabolic Eye" effect',}},
+        hands={ name="Fall. Fin. Gaunt. +4", augments={'Enhances "Diabolic Eye" effect',}},
         legs="Nyame Flanchard",
         feet="Heathen's sollerets +3",
         neck="Null Loop",
@@ -345,7 +344,7 @@ end
 	    sub="Khonsu",
 		range="Ullr",
         body="Twilight Cloak",
-        hands={ name="Fall. Fin. Gaunt. +3", augments={'Enhances "Diabolic Eye" effect',}},
+        hands={ name="Fall. Fin. Gaunt. +4", augments={'Enhances "Diabolic Eye" effect',}},
         legs={ name="Eschite Cuisses", augments={'"Mag.Atk.Bns."+25','"Conserve MP"+6','"Fast Cast"+5',}},
         feet="Heathen's sollerets +3",
         neck="Erra Pendant",

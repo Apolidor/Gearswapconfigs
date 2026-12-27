@@ -40,7 +40,8 @@ function get_sets()
     -- default set
     sets.precast.WS = {
         head="Nyame Helm",
-        body="Nyame Mail",
+        body="Slate Frock",
+        -- body="Nyame Mail",
         hands="Nyame Gauntlets",
         legs="Nyame Flanchard",
         feet="Nyame Sollerets",

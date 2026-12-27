@@ -234,7 +234,7 @@ function switch_crossbar(mode)
         send_command('input //xivcrossbar set job-default 2 6 ws "Blade: Hi" t "Blade: Hi"')
         send_command('input //xivcrossbar set job-default 2 7 ws "Blade: Metsu" t "Blade: Metsu"')
         send_command('input //xivcrossbar set job-default 2 8 ws "Blade: Shun" t "Blade: Shun"')
-        send_command('input //xivcrossbar set job-default 2 5 ws "Blade: Ku" t "Blade: Ku"')
+        send_command('input //xivcrossbar set job-default 2 5 ws "Blade: Chi" t "Blade: Chi"')
     end
     if mode == 1 then
         send_command('input //xivcrossbar set job-default 2 6 ws "Savage Blade" t "Savage Blade"')
