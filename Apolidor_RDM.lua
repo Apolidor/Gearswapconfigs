@@ -1,4 +1,32 @@
 include('organizer-lib')
+include('ws_config')
+include('crossbar')
+
+WEAPON_PROFILES = {
+    [0] = {
+        name = "Naegling",
+        type = "Sword",
+        crossbar = "default",
+    },
+
+    [1] = {
+        name = "Dagger",
+        type = "Dagger",
+        crossbar = "default",
+    },
+
+    [2] = {
+        name = "Endamage 0",
+        type = "Dagger",
+        crossbar = "default",
+    },
+
+    [3] = {
+        name = "Endamage",
+        type = "Sword",
+        crossbar = "default",
+    },
+}
 
 function get_sets()
     --------------------------------------
@@ -65,7 +93,7 @@ function get_sets()
     -- Weaponskill sets
     --------------------------------------
     -- default set
-    sets.precast.WS = {       
+    sets.precast.WSSingleLowATK = {       
         -- ammo="Oshasha's Treatise",
         ammo="Coiste Bodhar",      --test
         head="Vitiation Chapeau +3",
@@ -85,16 +113,28 @@ function get_sets()
         right_ring="Karieyh Ring",
         back={ name="Sucellos's Cape", augments={'STR+20','Weapon skill damage +10%',}},
     }        
-    sets.precast['Savage Blade'] = set_combine(sets.precast.WS, {
+    sets.precast.WSMultiLowATK = {sets.precast.WSSingleLowATK}
+    
+    function update_ws_sets()
+        if gear_mode == 0 then
+            sets.precast.WSSingle = sets.precast.WSSingleLowATK
+            sets.precast.WSMulti = sets.precast.WSMultiLowATK
+        elseif gear_mode == 1 then
+            sets.precast.WSSingle = sets.precast.WSSingleLowATK
+            sets.precast.WSMulti = sets.precast.WSMultiLowATK
+        end
+    end
+
+    sets.precast['Savage Blade'] = set_combine(sets.precast.WSSingle, {
         left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},})
-    sets.precast['Sanguine Blade'] = set_combine(sets.precast.WS, {})
-    sets.precast['Requiescat'] = set_combine(sets.precast.WS, {})
-    sets.precast['Chant du Cygne'] = set_combine(sets.precast.WS, {})
-    sets.precast['Aeolin Edge'] = set_combine(sets.precast.WS, {})
-    sets.precast['Black Halo'] = set_combine(sets.precast.WS, {})
-    sets.precast['Death Blossom'] = set_combine(sets.precast.WS, {})
-    sets.precast['Red Lotus Blade'] = set_combine(sets.precast.WS, {})
-    sets.precast['Seraph Blade'] = set_combine(sets.precast.WS, {})
+    sets.precast['Sanguine Blade'] = set_combine(sets.precast.WSSingle, {})
+    sets.precast['Requiescat'] = set_combine(sets.precast.WSMulti, {})
+    sets.precast['Chant du Cygne'] = set_combine(sets.precast.WSMulti, {})
+    sets.precast['Aeolin Edge'] = set_combine(sets.precast.WSSingle, {})
+    sets.precast['Black Halo'] = set_combine(sets.precast.WSMulti, {})
+    sets.precast['Death Blossom'] = set_combine(sets.precast.WSMulti, {})
+    sets.precast['Red Lotus Blade'] = set_combine(sets.precast.WSSingle, {})
+    sets.precast['Seraph Blade'] = set_combine(sets.precast.WSSingle, {})
 
     --------------------------------------
     -- Midcast sets
@@ -289,7 +329,6 @@ function get_sets()
     --------------------------------------
     sets.aftercast = {}
     sets.aftercast.Idle = {}
-    sets.aftercast.Weapon = {}  
     
     -- gear_mode
     sets.aftercast.Idle[0]={    --melee
@@ -369,8 +408,11 @@ function get_sets()
         left_ring="Stikini Ring +1",
         right_ring="Stikini Ring +1",
     }
+    sets.aftercast.Movementspeed={legs="Carmine Cuisses +1"}
+    
+    sets.aftercast.Weapon = {}  
 
-    -- weapon_mode        
+    -- weapon_mode   
     sets.aftercast.Weapon[0]={  --sword  
         main="Naegling",
         sub="Machaera +2",
@@ -394,6 +436,7 @@ function get_sets()
         -- sub="Crocea Mors"
         }  
 
+            update_ws_sets()
 end
 
 -------------------------------------------------------------------------------------------------------------------
@@ -401,8 +444,13 @@ end
 -------------------------------------------------------------------------------------------------------------------
 function precast(spell)
     -- Job Ability-Boost
-    if sets.precast[spell.english] then
+    if sets.precast.JA[spell.english] then
+        equip(sets.precast.JA[spell.english])
+    elseif sets.precast[spell.english] then
         equip(sets.precast[spell.english])
+    elseif spell.english == 'Spectral Jig' and buffactive.Sneak then
+		cast_delay(0.2)
+		send_command('cancel Sneak')
     -- Fast Cast for Magic    
     elseif spell.action_type == 'Magic' then
             equip(sets.precast.FC)
@@ -450,15 +498,16 @@ function midcast(spell)
 end
 
 function aftercast(spell)
-        equip(sets.aftercast.Idle[gear_mode],sets.aftercast.Weapon[weapon_mode])
+    equip(set_combine(sets.aftercast.Idle[gear_mode],sets.aftercast.Weapon[weapon_mode]))	
+    if player.status == "Idle" then
+        equip(sets.aftercast.Movementspeed)
+    end
+	update_crossbar()
 end
 
 function status_change(new_status, old_status)
     if new_status == 'Idle' then
-        if gear_mode == 0 then 
-            equip(sets.aftercast.refresh)
-        end
-        -- equip({legs="Carmine Cuisses +1"})
+        equip(set_combine(sets.aftercast.refresh,sets.aftercast.Movementspeed))
     elseif
         new_status == 'Engaged' then
         equip(sets.aftercast.Idle[gear_mode])
@@ -473,27 +522,23 @@ function self_command(command)
     equip(sets.aftercast.Idle[gear_mode])
 
     if command:lower() == 'switchweapon' then weapon_mode = (weapon_mode+1)%4 end
+    
     equip(sets.aftercast.Weapon[weapon_mode])
     switch_statustext(gear_mode,weapon_mode)
-	switch_crossbar(weapon_mode)	
-
-    -- update_ws_sets()    
+	update_crossbar()	    
+    update_ws_sets()
 end
 
 function switch_statustext(gear_mode,weapon_mode)
 
     local gear_description = ({
-        [0] = 'TP/Nuke',
-        [1] = 'DT/Burst',
+        [0] = 'TP-LowATK/Nuke',
+        [1] = 'TP-HighATK/Burst',
         [2] = 'Endamage'
     })[gear_mode] or 'Unknown'
 
-    local weapon_description = ({
-        [0] = 'Sword',
-        [1] = 'Dagger',
-        [2] = 'Endamage 0',
-        [3] = 'Endamage'
-    })[weapon_mode] or 'Unknown'
+    local profile = WEAPON_PROFILES[weapon_mode]
+    local weapon_description = profile and profile.name or 'Unknown'
 
     send_command(
         'lua c JobHUD status "' ..
@@ -502,18 +547,9 @@ function switch_statustext(gear_mode,weapon_mode)
     )
 end
 
-function switch_crossbar(mode)
-	if mode == 0 then
-        send_command('input //xivcrossbar set job-default 2 6 ws "Savage Blade" t "Savage Blade"')
-        send_command('input //xivcrossbar set job-default 2 7 ws "Requiescat" t "Requiescat"')
-        send_command('input //xivcrossbar set job-default 2 8 ws "Spirits Within" t "Spirits Within"')
-        send_command('input //xivcrossbar set job-default 2 5 ws "Sanguine Blade" t "Sanguine Blade"')
-    end
-    
-    if mode == 1 then
-        send_command('input //xivcrossbar set job-default 2 6 ws "Aeolian Edge" t "Aeolian Edge"')
-    end
+function update_crossbar()
 
+    switch_crossbar(weapon_mode)
 
 end
 

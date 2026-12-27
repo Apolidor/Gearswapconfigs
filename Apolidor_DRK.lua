@@ -1,4 +1,50 @@
 include('organizer-lib')
+include('ws_config')
+include('crossbar')
+
+WEAPON_PROFILES = {
+    [0] = {
+        name = "Torcleaver",
+        type = "GreatSword",
+        crossbar = "empy",
+    },
+
+    [1] = {
+        name = "Apocalypse",
+        type = "Scythe",
+        crossbar = "relic",
+    },
+
+    [2] = {
+        name = "Naegling",
+        type = "Sword",
+        crossbar = "default",
+    },
+
+    [3] = {
+        name = "Club",
+        type = "Club",
+        crossbar = "default",
+    },
+
+    [4] = {
+        name = "Hand2Hand",
+        type = "Hand2Hand",
+        crossbar = "default",
+    },
+
+    [5] = {
+        name = "GreatAxe",
+        type = "GreatAxe",
+        crossbar = "default",
+    },
+
+    [99] = {
+        name = "Souleater",
+        type = "Scythe",
+        crossbar = "default",
+    },
+}
 
 function get_sets()
     --------------------------------------
@@ -363,6 +409,7 @@ end
     sets.aftercast = {}
     sets.aftercast.Idle = {}
 
+    -- gear_mode
     sets.aftercast.Idle[0]={    --lowATK
         ammo="Seething Bomblet +1",
         head="Sakpata's Helm",
@@ -441,9 +488,12 @@ end
         head="Twilight Helm",
         body="Crepuscular Mail",
     }
-    
+
+    sets.aftercast.Movementspeed={legs="Carmine Cuisses +1"}
+
     sets.aftercast.Weapon = {}  
     
+        -- weapon_mode 
     sets.aftercast.Weapon[0]={  --gs
         main="Caladbolg",
         sub="Utu Grip"
@@ -487,6 +537,7 @@ end
 -- Job-specific hooks for standard casting events.
 -------------------------------------------------------------------------------------------------------------------
 function precast(spell)
+    -- Job Ability-Boost
     if sets.precast.JA[spell.english] then
         equip(sets.precast.JA[spell.english])
     elseif sets.precast[spell.english] then
@@ -496,6 +547,7 @@ function precast(spell)
     elseif spell.english == 'Spectral Jig' and buffactive.Sneak then
 		cast_delay(0.2)
 		send_command('cancel Sneak')
+    -- Fast Cast for Magic    
     elseif spell.action_type == 'Magic' then
             equip(sets.precast.FC)
     end
@@ -532,7 +584,7 @@ function buff_change(name, gain, buff_details)
             weapon_mode = 0
         end
         equip(set_combine(sets.aftercast.Idle[gear_mode],sets.aftercast.Weapon[weapon_mode]))	
-        switch_crossbar(weapon_mode)
+        update_crossbar()
     -- elseif name == 'Sleep' 
     -- then
     -- send_command('input /p sleep')
@@ -550,17 +602,21 @@ end
 
 function aftercast(spell)
     equip(set_combine(sets.aftercast.Idle[gear_mode],sets.aftercast.Weapon[weapon_mode]))	
-	switch_crossbar(weapon_mode)
+    if player.status == "Idle" then
+        equip(sets.aftercast.Movementspeed)
+    end
+	update_crossbar()
 end
 
 function status_change(new_status, old_status)
     if new_status == 'Idle' then
-        equip({legs="Carmine Cuisses +1"})
+        equip(sets.aftercast.Movementspeed)
     elseif
         new_status == 'Engaged' then
         equip(sets.aftercast.Idle[gear_mode])
     end
 end
+
 -------------------------------------------------------------------------------------------------------------------
 -- Stances
 -------------------------------------------------------------------------------------------------------------------
@@ -572,10 +628,8 @@ function self_command(command)
 
     equip(sets.aftercast.Weapon[weapon_mode])
     switch_statustext(gear_mode,weapon_mode)
-	switch_crossbar(weapon_mode)	    
-
+	update_crossbar()	    
     update_ws_sets()
-
 end
 
 function switch_statustext(gear_mode,weapon_mode)
@@ -587,14 +641,8 @@ function switch_statustext(gear_mode,weapon_mode)
         [3] = 'SubtleBlow'
     })[gear_mode] or 'Unknown'
 
-    local weapon_description = ({
-        [0] = 'GreatSword',
-        [1] = 'Scythe',
-        [2] = 'Sword',
-        [3] = 'Club',
-        [4] = 'Hand2Hand',
-        [5] = 'Great Axe'
-    })[weapon_mode] or 'Unknown'
+    local profile = WEAPON_PROFILES[weapon_mode]
+    local weapon_description = profile and profile.name or 'Unknown'
 
     send_command(
         'lua c JobHUD status "' ..
@@ -603,49 +651,8 @@ function switch_statustext(gear_mode,weapon_mode)
     )
 end
 
-function switch_crossbar(mode)
+function update_crossbar()
 
-    if mode == 0 then
-        send_command('input //xivcrossbar set job-default 2 6 ws "Frostbite" t "Frostbite"')
-        send_command('input //xivcrossbar set job-default 2 7 ws "Torcleaver" t "Torcleaver"')
-        send_command('input //xivcrossbar set job-default 2 8 ws "Shockwave" t "Shockwave"')
-        send_command('input //xivcrossbar set job-default 2 5 ws "Resolution" t "Resolution"')
-    end
-
-	if mode == 1 or mode == 99 then
-        send_command('input //xivcrossbar set job-default 2 6 ws "Catastrophe" t "Catastrophe"')
-        send_command('input //xivcrossbar set job-default 2 7 ws "Cross Reaper" t "Cross Reaper"')
-        send_command('input //xivcrossbar set job-default 2 8 ws "Entropy" t "Entropy"')
-        send_command('input //xivcrossbar set job-default 2 5 ws "Insurgency" t "Insurgency"')
-    end
-
-    if mode == 2 then
-        send_command('input //xivcrossbar set job-default 2 6 ws "Savage Blade" t "Savage Blade"')
-        send_command('input //xivcrossbar set job-default 2 7 ws "Requiescat" t "Requiescat"')
-        send_command('input //xivcrossbar set job-default 2 8 ws "Circle Blade" t "Circle Blade"')
-        send_command('input //xivcrossbar set job-default 2 5 ws "Sanguine Blade" t "Sanguine Blade"')
-    end
-
-    if mode == 3 then
-        send_command('input //xivcrossbar set job-default 2 6 ws "Judgment" t "Judgment"')
-        send_command('input //xivcrossbar delete job-default 2 7')
-        send_command('input //xivcrossbar delete job-default 2 8')
-        send_command('input //xivcrossbar delete job-default 2 5')
-    end    
-
-    if mode == 4 then
-        send_command('input //xivcrossbar set job-default 2 6 ws "Asuran Fists" t "Asuran Fists"')
-        send_command('input //xivcrossbar delete job-default 2 7')
-        send_command('input //xivcrossbar delete job-default 2 8')
-        send_command('input //xivcrossbar delete job-default 2 5')
-    end
-
-    if mode == 5 then
-        send_command('input //xivcrossbar set job-default 2 6 ws "Upheaval" t "Upheaval"')
-        send_command('input //xivcrossbar set job-default 2 7 ws "Fell Cleave" t "Fell Cleave"')
-        send_command('input //xivcrossbar set job-default 2 8 ws "Steel Cyclone" t "Steel Cyclone"')
-        send_command('input //xivcrossbar delete job-default 2 5')
-    end
-
+    switch_crossbar(weapon_mode)
 
 end
