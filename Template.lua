@@ -46,13 +46,13 @@ function get_sets()
             sets.precast.WSSingle = sets.precast.WSSingleHighATK
             sets.precast.WSMulti = sets.precast.WSMultiHighATK
         end
-    end   
-    -----------Sword-----------
-    --double    str50, mnd50        4,0     10,25   13,75
-    sets.precast['Savage Blade'] = set_combine(sets.precast.WSSingle, {
-        left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
-        })
-end
+ 
+        -----------Sword-----------
+        --double    str50, mnd50        4,0     10,25   13,75
+        sets.precast['Savage Blade'] = set_combine(sets.precast.WSSingle, {
+            left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
+            })
+    end
     --------------------------------------
     -- Midcast sets
     --------------------------------------

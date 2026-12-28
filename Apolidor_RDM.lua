@@ -123,7 +123,6 @@ function get_sets()
             sets.precast.WSSingle = sets.precast.WSSingleLowATK
             sets.precast.WSMulti = sets.precast.WSMultiLowATK
         end
-    end
 
     sets.precast['Savage Blade'] = set_combine(sets.precast.WSSingle, {
         left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},})
@@ -135,7 +134,7 @@ function get_sets()
     sets.precast['Death Blossom'] = set_combine(sets.precast.WSMulti, {})
     sets.precast['Red Lotus Blade'] = set_combine(sets.precast.WSSingle, {})
     sets.precast['Seraph Blade'] = set_combine(sets.precast.WSSingle, {})
-
+    end
     --------------------------------------
     -- Midcast sets
     --------------------------------------
