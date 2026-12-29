@@ -394,7 +394,7 @@ function get_sets()
         waist="Eschan Stone",
         -- waist="Orpheus's Sash",                                                                               --gil
         left_ear="Friomisi Earring",
-        -- left_ear="Crepuscular Earring",
+        -- left_ear="Crepuscular Earring", für acc
         right_ear="Malignance Earring",
         left_ring="Stikini Ring +1",
         right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},

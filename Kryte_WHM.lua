@@ -291,6 +291,34 @@ function get_sets()
         right_ring="Stikini Ring +1",
         back="Iximulew Cape",}            --4%PD
 
+    sets.aftercast.Movementspeed={
+        -- body="Kupo Suit",            --ALL                                   18%
+        -- ring="Shneddick Ring",       --ALL                                   18%
+        -- feet="Hermes' Sandals",      --WAR                                   12%
+        -- feet="Hermes' Sandals",      --MNK                                   12%
+        feet="Herald's Gaiters",     --WHM other alternatives                12%
+        -- feet="Herald's Gaiters",     --BLM other alternatives                12%
+        -- legs="Carmine Cuisses +1",   --RDM                                   18%
+        -- feet="Fajin Boots",          --THF                                   18%
+        -- legs="Carmine Cuisses +1",   --PLD                                   18%
+        -- legs="Carmine Cuisses +1",   --DRK                                   18%
+        -- feet="Skadi's jambeaux",     --BST                                   12%
+        -- feet="Fili Cothurnes +X",    --BRD                                   18%
+        -- legs="Carmine Cuisses +1",   --RDM                                   18%
+        -- legs="Carmine Cuisses +1",   --RNG other alternatives                18%
+        -- feet="Danzo Sune-Ate",       --SAM                                   12%
+        -- feet="Danzo Sune-Ate",       --NIN                                   12%
+        -- legs="Carmine Cuisses +1",   --DRG                                   18%
+        -- feet="Herald's Gaiters",     --SMN other alternatives                12%
+        -- legs="Carmine Cuisses +1",   --BLU                                   18%
+        -- legs="Carmine Cuisses +1",   --COR other alternatives                18%
+        -- feet="Hermes' Sandals",      --PUP                                   12%
+        -- feet="Tandava Crackows",     --PUP                                   12%
+        -- feet="Herald's Gaiters",     --SCH other alternatives                12%
+        -- feet="Geomancy sandals +X",  --GEO                                   18%
+        -- legs="Carmine Cuisses +1",   --RUN                                   18%
+    }
+
 
     sets.aftercast.Weapon = {}   
     sets.aftercast.Weapon[0]={    -- Staff
@@ -358,12 +386,14 @@ end
 
 function aftercast(spell)
     equip(set_combine(sets.aftercast.Idle[gear_mode],sets.aftercast.Weapon[weapon_mode]))	
-	switch_crossbar(weapon_mode)
+    if player.status == "Idle" then
+        equip(sets.aftercast.Movementspeed)
+    end
 end
 
 function status_change(new_status, old_status)
     if new_status == 'Idle' then
-        equip({feet="Herald's Gaiters"})
+        equip(sets.aftercast.Movementspeed)
     elseif
         new_status == 'Engaged' then
         equip(sets.aftercast.Idle[gear_mode])
