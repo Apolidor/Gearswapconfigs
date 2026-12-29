@@ -339,9 +339,8 @@ function get_sets()
         main="Misanthropy",
 	    sub="Khonsu",
 		range="Ullr", 
-        -- head={ name="Fallen's Burgeonet +4", augments={'Enhances "Dark Seal" effect',}},
-        -- body={ name="Valorous Mail", augments={'"Drain" and "Aspir" potency +5','CHR+1','Quadruple Attack +2','Accuracy+13 Attack+13',}},
-        body="Lugra Cloak +1",                                                                              --Augmenten
+        head={ name="Fallen's Burgeonet +4", augments={'Enhances "Dark Seal" effect',}},
+        body={ name="Valorous Mail", augments={'"Drain" and "Aspir" potency +5','CHR+1','Quadruple Attack +2','Accuracy+13 Attack+13',}},
         hands={ name="Fall. Fin. Gaunt. +4", augments={'Enhances "Diabolic Eye" effect',}},
 		legs="Heathen's Flanchard +2",
 		-- legs="Heathen's Flanchard +3",
