@@ -44,7 +44,7 @@ function get_sets()
     sets.precast = {}
     sets.precast.JA = {}
 	sets.precast.JA['Beserk'] = {        
-        main="Instigator",
+        -- main="Instigator",
         body="Pummeler's Lorica +3",
         feet="Agoge Calligae +3",
         back="Cichol's Mantle",
@@ -52,14 +52,14 @@ function get_sets()
     sets.precast.JA['Blood Rage'] = {body="Boii Lorica +2"}
     sets.precast.JA['Warcry'] = {head="Agoge Mask +4"}
     sets.precast.JA['Aggressor'] = {
-        main="Instigator",
+        -- main="Instigator",
         head="Pummeler's Mask +2",
         body="Agoge Lorica +3",
     }
     sets.precast.JA['Mighty Strikes'] = {hands="Agoge Mufflers +3"} 
     sets.precast.JA['Restraint'] = {hands="Boii Mufflers +2"} 
 	sets.precast.JA['Retaliation'] = {
-        hands="Fighter's Mufflers",
+        hands="Pummeler's Mufflers",
         feet="Boii Calligae +2"
     }
     sets.precast.JA['Defender'] = {hands="Agoge Mufflers +3"}
@@ -127,7 +127,7 @@ function get_sets()
         left_ear={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
         right_ear="Hoxne Earring",
         left_ring="Sroda Ring",
-        right_ring="Epaminonda's Ring",
+        right_ring="Epaminondas's Ring",
         back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},}
     --double    str80              	2,00    2,00    2,00        (Crit)
     sets.precast['Ukko\'s Fury'] = set_combine(sets.precast.WSStrength, {})

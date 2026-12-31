@@ -36,7 +36,7 @@ function get_sets()
         neck="Cleric's torque +2",
         waist="Witful Belt",
         left_ear="Loquacious Earring",
-        right_ear="Brachyura Earring",
+        -- right_ear="Brachyura Earring",
         -- right_ear="Malignance Earring", Merit Fight
         left_ring="Roller's Ring",
         -- left_ring="Lebeche Ring", Merit Fight
@@ -183,7 +183,7 @@ function get_sets()
         body="Telchine chasuble",
         -- hands="Regal Cuffs",
         -- legs="Shedir Seraweels",
-        feet="Theophany duckbills +3",
+        feet="Theophany duckbills +4",
         -- neck="Jokushu chain", Escha Ru'Aun
         waist="Emphatikos Rope",
         left_ear="Magnetic Earring",

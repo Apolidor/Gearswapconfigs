@@ -62,10 +62,10 @@ function get_sets()
     sets.precast.JA = {}
 	sets.precast.JA['Arcane Circle'] = {feet="Ignominy Sollerets +4"}
     sets.precast.JA['Nether Void'] = {legs="Heath. Flanchard +2"}                                                       --legs="Heath. Flanchard +3"    sortie
-    sets.precast.JA['Last Resort'] = {feet="Fallen's sollerets",back="Ankou's Mantle"}
-    sets.precast.JA['Weapon Bash'] = {hands="Ig. Gauntlets +3"} 
+    sets.precast.JA['Last Resort'] = {feet="Fallen's sollerets +4",back="Ankou's Mantle"}
+    sets.precast.JA['Weapon Bash'] = {hands="Ignominy Finger Gauntlets +4"} 
     sets.precast.JA['Dark Seal'] = {head={ name="Fallen's Burgeonet +4", augments={'Enhances "Dark Seal" effect',}}}  
-	sets.precast.JA['Blood Weapon'] = {body={ name="Fall. Cuirass +3", augments={'Enhances "Blood Weapon" effect',}}}
+	sets.precast.JA['Blood Weapon'] = {body={ name="Fallen's Cuirass +3", augments={'Enhances "Blood Weapon" effect',}}}
     sets.precast.FC = {                                                                                                 --63% + 13%
         main="Shukuyu's Scythe",                                                                                        --13%
         ammo="Sapience Orb",                                                                                            --2%    
@@ -98,7 +98,7 @@ function get_sets()
         body="Ignominy Cuirass +4",
         -- body="Nyame Mail",
         hands="Nyame Gauntlets",
-        legs={ name="Fall. Flanchard +4", augments={'Enhances "Muted Soul" effect',}},
+        legs={ name="Fallen's Flanchard +4", augments={'Enhances "Muted Soul" effect',}},
         feet="Heathen's sollerets +3",
         neck={ name="Abyssal Beads +2", augments={'Path: A',}},
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
@@ -118,10 +118,10 @@ function get_sets()
         -- body="Nyame Mail",
         hands="Sakpata's Gauntlets",
         -- hands="Nyame Gauntlets",
-        legs={ name="Fall. Flanchard +4", augments={'Enhances "Muted Soul" effect',}},
+        legs={ name="Fallen's Flanchard +4", augments={'Enhances "Muted Soul" effect',}},
         -- legs="Nyame Flanchard",
         feet="Heath. Sollerets +3",
-        neck={ name="Abyssal Beads +2", augments={'STR+19 "Store TP"+5 Physical Damage limit +7%',}},
+        neck={ name="Abyssal Beads +2", augments={'Path: A',}},
         waist="Sailfi Belt +1",
         left_ear="Ishvara Earring",
         right_ear={ name="Heathen's Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+9','Mag. Acc.+9',}},
@@ -341,7 +341,7 @@ function get_sets()
 		range="Ullr", 
         head={ name="Fallen's Burgeonet +4", augments={'Enhances "Dark Seal" effect',}},
         body={ name="Valorous Mail", augments={'"Drain" and "Aspir" potency +5','CHR+1','Quadruple Attack +2','Accuracy+13 Attack+13',}},
-        hands={ name="Fall. Fin. Gaunt. +4", augments={'Enhances "Diabolic Eye" effect',}},
+        hands="Ignominy Finger Gauntlets +4",
 		legs="Heathen's Flanchard +2",
 		-- legs="Heathen's Flanchard +3",
         feet="Ratri Sollerets",
@@ -350,17 +350,17 @@ function get_sets()
 		waist="Austerity belt +1",
         left_ear="Mani Earring",
         -- right_ear="Hirudinea Earring",                                                                   --potency>skill?
-        right_ear="	Abyssal Earring",
+        right_ear="Abyssal Earring",
 		-- right_ear="Malignance Earring",                                                                  --acc>skill?
         left_ring="Excelsis Ring",
         right_ring="Evanescence Ring",
         back={ name="Niht Mantle", augments={'Attack+10','Dark magic skill +8','"Drain" and "Aspir" potency +22',}}
         }
     sets.midcast.Endark = {
-        head="Ig. Burgeonet +4",
+        head="Ignominy Burgeonet +4",
         body="Demon's Harness",
 		--body="Carmine Scale Mail +1",                                                                         abjuration  gil
-        hands={ name="Fall. Fin. Gaunt. +4", augments={'Enhances "Diabolic Eye" effect',}},
+        hands="Ignominy Finger Gauntlets +4",
 		legs="Heathen's flanchard +2",
 		-- legs="Heathen's flanchard +3",                                                                       sortie
         feet="Ratri Sollerets",
@@ -433,7 +433,7 @@ function get_sets()
         -- main="Liberator",
 	    sub="Khonsu",
 		range="Ullr",
-        head="Ig. Burgeonet +4",
+        head="Ignominy Burgeonet +4",
         body="Ignominy Cuirass +4",
 		--body="Carmine Scale Mail +1",       abjuration  gil
         hands="Pavor Gauntlets",
@@ -452,12 +452,13 @@ function get_sets()
         back="Chuparrosa Mantle",
         }
     sets.midcast['Absorb-TP'] = set_combine(sets.midcast.Absorb, {
-        hands="Heathen's gauntlets +3"
+        hands="Heathen's gauntlets +2"
+        -- hands="Heathen's gauntlets +3"
         })
     sets.midcast['Stun'] = {   
 	    sub="Khonsu",
 		range="Ullr",
-        head="Ig. Burgeonet +4",
+        head="Ignominy Burgeonet +4",
         body="Ignominy Cuirass +4",
         hands="Heathen's gauntlets +2",
         -- hands="Heathen's gauntlets +3",
@@ -478,7 +479,7 @@ function get_sets()
 	    sub="Khonsu",
 		range="Ullr",
         body="Twilight Cloak",
-        hands={ name="Fall. Fin. Gaunt. +4", augments={'Enhances "Diabolic Eye" effect',}},
+        hands="Ignominy Finger Gauntlets +4",
         legs={ name="Eschite Cuisses", augments={'"Mag.Atk.Bns."+25','"Conserve MP"+6','"Fast Cast"+5',}},
         feet="Heathen's sollerets +3",
         neck="Erra Pendant",
@@ -505,7 +506,7 @@ function get_sets()
         hands="Sakpata's Gauntlets",
         legs="Sakpata's Cuisses",
         feet="Sakpata's Leggings",
-        neck=" Null Loop",
+        neck="Null Loop",
         waist="Ioskeha Belt +1",
         left_ear="Brutal Earring",
         right_ear="Cessance Earring",
@@ -526,7 +527,7 @@ function get_sets()
         -- legs="Sworn Brais",
         feet="Sakpata's Leggings",
         -- feet="Sworn Sabatons",
-        neck=" Null Loop",
+        neck="Null Loop",
         waist="Ioskeha Belt +1",
         -- waist="Windbuffet Belt +1",
         left_ear="Cessance Earring",
@@ -620,7 +621,7 @@ function get_sets()
     sets.aftercast.Weapon[99]={  --Soul Eater
         main="Agwu's Scythe",
         sub="Utu Grip",
-        head="Ig. Burgeonet +3",
+        head="Ignominy Burgeonet +4",
         }    
  
     update_ws_sets()
